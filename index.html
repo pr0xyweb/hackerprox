@@ -1,99 +1,266 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="K. Balamurugan's cybersecurity portfolio: offensive security, penetration testing, OSINT and vulnerability research.">
-  <meta name="theme-color" content="#0b1728">
-  <title>K. Balamurugan | Cybersecurity Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="K. Balamurugan - Cybersecurity Portfolio">
+    <title>K. Balamurugan | Cybersecurity Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="header">
-  <nav class="nav wrap" aria-label="Main navigation">
-    <a class="brand" href="#home"><span class="brand-icon">KB</span><span>K. BALAMURUGAN<span class="accent">.</span></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
-    <div class="nav-menu" id="nav-menu">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#education">Education</a><a class="nav-contact" href="#contact">Contact</a>
-    </div>
-  </nav>
+
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">BALA<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
 </header>
-<main id="main">
-  <section class="hero wrap" id="home">
+
+<!-- HOME -->
+<section class="hero" id="home">
     <div class="hero-content">
-      <p class="eyebrow"><span class="live-dot"></span> CYBERSECURITY · OFFENSIVE SECURITY</p>
-      <h1>Finding weaknesses.<br><span class="gradient">Building stronger security.</span></h1>
-      <p class="intro">I'm <strong>K. Balamurugan</strong>, a cybersecurity practitioner focused on offensive security, penetration testing, vulnerability research, OSINT investigations and network-based attack analysis.</p>
-      <div class="actions"><a class="btn primary" href="#projects">Explore my work <span>↗</span></a><a class="btn outline" href="https://github.com/pr0xyweb" target="_blank" rel="noopener">GitHub profile</a></div>
-      <p class="hero-note">M.Sc. Computer Science &amp; Technology <span>•</span> India</p>
-    </div>
-    <div class="hero-panel" aria-label="Cybersecurity concept illustration">
-      <div class="grid-bg"></div><div class="ring ring-a"></div><div class="ring ring-b"></div>
-      <div class="shield"><span>⌑</span><small>SECURITY<br>RESEARCH</small></div>
-      <b class="tag tag-a">WEB APP</b><b class="tag tag-b">NETWORK</b><b class="tag tag-c">OSINT</b><b class="tag tag-d">AUTH</b>
-      <div class="panel-foot"><i></i> DISCOVER / VALIDATE / REPORT</div>
-    </div>
-  </section>
-  <div class="focus-band"><div class="wrap focus-inner"><span>FOCUS AREAS</span><b>Web Application Security</b><i></i><b>Network Security</b><i></i><b>OSINT</b><i></i><b>Vulnerability Research</b></div></div>
+        <p class="tag">CYBERSECURITY PROFESSIONAL</p>
 
-  <section class="section wrap" id="about">
-    <div class="section-title"><p class="eyebrow">01 / ABOUT ME</p><h2>Practical curiosity.<br><span class="gradient">Responsible security research.</span></h2></div>
-    <div class="two-col">
-      <div><p class="large-copy">I am a postgraduate in Computer Science &amp; Technology with a strong interest in understanding how applications, systems and networks can be secured.</p><p class="muted">I actively participate in bug bounty programs and conduct independent security learning. I enjoy investigating authentication and authorization weaknesses, mapping attack surfaces, analyzing network behavior and turning observations into clear, evidence-based reports.</p><p class="muted">My preferred workflow is structured: confirm scope and authorization, enumerate, validate safely, assess realistic impact, and document remediation.</p></div>
-      <div class="principles">
-        <article><span>01</span><div><h3>Research mindset</h3><p>Independent learning, bug bounty participation and collaborative practice.</p></div></article>
-        <article><span>02</span><div><h3>Evidence-led testing</h3><p>Reproducible steps, careful validation and accurate severity assessment.</p></div></article>
-        <article><span>03</span><div><h3>Continuous improvement</h3><p>Hands-on labs, CTF challenges and ongoing technical development.</p></div></article>
-      </div>
-    </div>
-  </section>
+        <h1>Hello, I'm <span>K. Balamurugan</span></h1>
 
-  <section class="section soft" id="skills"><div class="wrap">
-    <div class="section-title"><p class="eyebrow">02 / TECHNICAL EXPERTISE</p><h2>Skills &amp; <span class="gradient">toolkit.</span></h2><p class="muted">Core areas of interest and tools used in authorized labs, learning and security assessments.</p></div>
-    <div class="skill-grid">
-      <article class="skill-card"><span class="skill-symbol">⌘</span><h3>Web application security</h3><p>Authentication and authorization testing, access control, session handling, input validation and OWASP-aligned assessment.</p><div class="chips"><span>Burp Suite</span><span>OWASP ZAP</span><span>OWASP</span></div></article>
-      <article class="skill-card"><span class="skill-symbol">⌁</span><h3>Network security</h3><p>Service enumeration, protocol analysis, network-based attack analysis and exposure assessment.</p><div class="chips"><span>Nmap</span><span>Wireshark</span><span>Metasploit</span></div></article>
-      <article class="skill-card"><span class="skill-symbol">◎</span><h3>OSINT investigations</h3><p>Public-source research, information correlation, asset discovery and attack-surface understanding.</p><div class="chips"><span>OSINT</span><span>Recon</span><span>Research</span></div></article>
-      <article class="skill-card"><span class="skill-symbol">⌬</span><h3>Systems &amp; scripting</h3><p>Linux security labs, technical troubleshooting, Python scripting and repeatable testing workflows.</p><div class="chips"><span>Kali Linux</span><span>Python</span><span>Linux</span></div></article>
-    </div>
-  </div></section>
+        <h2>Offensive Security | Penetration Tester</h2>
 
-  <section class="section wrap" id="projects">
-    <div class="title-row"><div class="section-title"><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects &amp; <span class="gradient">hands-on labs.</span></h2></div><a class="simple-link" href="https://github.com/pr0xyweb?tab=repositories" target="_blank" rel="noopener">All GitHub repositories ↗</a></div>
-    <div class="project-grid">
-      <article class="project-card"><div class="project-visual visual-lab"><div class="terminal"><div class="terminal-top"><i></i><i></i><i></i><span>kali@lab:~</span></div><p><em>$</em> ip addr</p><p class="green-text">10.0.0.0/24</p><p><em>$</em> nmap -sV target</p><p class="dim-text">enumerate · verify · document</p></div></div><div class="project-body"><span class="category">HOME LAB</span><h3>Personal penetration testing lab</h3><p>VirtualBox-based Kali Linux and Ubuntu environment for practicing network discovery, service assessment and repeatable security workflows.</p><div class="chips"><span>VirtualBox</span><span>Kali Linux</span><span>Networking</span></div><a class="card-link" href="projects/pentest-lab.md">Read project notes →</a></div></article>
-      <article class="project-card"><div class="project-visual visual-web"><div class="browser-card"><div class="browser-head">WEB APPLICATION ASSESSMENT</div><div class="browser-lines"><i></i><i></i><i></i><i></i></div><b>ACCESS CONTROL</b><small>TEST · VERIFY · REPORT</small></div></div><div class="project-body"><span class="category">WEB SECURITY</span><h3>Web application security testing</h3><p>Practice focused on authentication, authorization, access-control behavior and clear vulnerability reporting in authorized environments.</p><div class="chips"><span>Burp Suite</span><span>OWASP</span><span>Access control</span></div><a class="card-link" href="projects/web-security.md">Read project notes →</a></div></article>
-      <article class="project-card"><div class="project-visual visual-network"><div class="network-art"><i></i><i></i><i></i><i></i><i></i><b>NET</b></div></div><div class="project-body"><span class="category">NETWORK RESEARCH</span><h3>Network protocol research</h3><p>Hands-on learning around DNS, SNMP, Redis exposure and packet analysis, emphasizing safe validation and impact assessment.</p><div class="chips"><span>Nmap</span><span>Wireshark</span><span>DNS / SNMP</span></div><a class="card-link" href="projects/network-research.md">Read project notes →</a></div></article>
-      <article class="project-card"><div class="project-visual visual-report"><div class="report-sheet"><span>SECURITY ASSESSMENT</span><hr><i></i><i></i><i></i><div class="report-score">FINDINGS<br><b>→</b> REMEDIATION</div></div></div><div class="project-body"><span class="category">REPORTING</span><h3>Vulnerability assessment reporting</h3><p>Structured reporting practice covering finding descriptions, reproduction steps, evidence, impact, severity rationale and remediation.</p><div class="chips"><span>VAPT</span><span>Risk analysis</span><span>Documentation</span></div><a class="card-link" href="projects/reporting-methodology.md">Read methodology →</a></div></article>
-    </div>
-    <p class="fine-print">These are portfolio project summaries, not claims of verified third-party findings. Add links to your actual repositories and sanitized evidence as you publish them.</p>
-  </section>
+        <p class="hero-description">
+            Passionate about cybersecurity, vulnerability research,
+            OSINT investigations, network security and web application
+            penetration testing. Exploring vulnerabilities to build
+            stronger and more secure systems.
+        </p>
 
-  <section class="section soft" id="research"><div class="wrap research-layout">
-    <div><p class="eyebrow">04 / SECURITY RESEARCH</p><h2>From discovery to <span class="gradient">actionable outcomes.</span></h2><p class="muted">A useful security finding explains what is affected, how it can be reproduced within scope, what the realistic impact is, and how to fix it.</p><a class="btn outline" href="https://github.com/pr0xyweb?tab=repositories" target="_blank" rel="noopener">Explore my GitHub ↗</a></div>
-    <div class="method">
-      <article><span>01</span><div><h3>Confirm scope</h3><p>Check authorization, in-scope assets, exclusions and testing limits.</p></div></article>
-      <article><span>02</span><div><h3>Discover &amp; validate</h3><p>Map the attack surface and verify behavior using safe, minimal tests.</p></div></article>
-      <article><span>03</span><div><h3>Assess impact</h3><p>Describe realistic consequences and support severity with evidence.</p></div></article>
-      <article><span>04</span><div><h3>Report &amp; remediate</h3><p>Provide clear reproduction steps, sanitized proof and practical fixes.</p></div></article>
-    </div>
-  </div></section>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn primary">Explore My Work</a>
+            <a href="https://github.com/pr0xyweb"
+               target="_blank" class="btn secondary">GitHub Profile</a>
+        </div>
 
-  <section class="section wrap" id="education"><div class="section-title"><p class="eyebrow">05 / EDUCATION &amp; DEVELOPMENT</p><h2>Learning through <span class="gradient">practice.</span></h2></div>
+        <div class="social-links">
+            <a href="https://github.com/pr0xyweb" target="_blank">GitHub ↗</a>
+            <a href="https://www.linkedin.com/" target="_blank">LinkedIn ↗</a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="image-circle">
+            <div class="shield">⌑</div>
+            <h3>CYBERSECURITY</h3>
+            <p>Think · Test · Secure</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="section-heading">
+        <p class="tag">GET TO KNOW ME</p>
+        <h2>About <span>Me</span></h2>
+    </div>
+
+    <div class="about-content">
+        <div>
+            <h3>Cybersecurity Enthusiast & Security Researcher</h3>
+            <p>
+                I am a postgraduate in Computer Science and Technology,
+                passionate about cybersecurity and actively participating
+                in bug bounty programs.
+            </p>
+            <p>
+                My areas of interest include OSINT investigations,
+                network-based attack analysis, web application security,
+                penetration testing and vulnerability research.
+            </p>
+            <p>
+                I continuously improve my technical knowledge through
+                practical labs, CTF challenges, independent research
+                and hands-on security assessments.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div><strong>Education</strong><span>M.Sc. Computer Science & Technology</span></div>
+            <div><strong>Focus</strong><span>Offensive Security</span></div>
+            <div><strong>Research</strong><span>Bug Bounty & Vulnerability Research</span></div>
+            <div><strong>Platforms</strong><span>TryHackMe & Hack The Box</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section" id="skills">
+    <div class="section-heading">
+        <p class="tag">WHAT I WORK WITH</p>
+        <h2>Technical <span>Skills</span></h2>
+    </div>
+
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-icon">⌘</div>
+            <h3>Web Application Security</h3>
+            <p>Authentication, authorization, access control, OWASP and vulnerability testing.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⌁</div>
+            <h3>Network Security</h3>
+            <p>Network enumeration, protocol analysis and network-based attack assessment.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">◎</div>
+            <h3>OSINT Investigation</h3>
+            <p>Open-source intelligence, reconnaissance and information gathering.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⌬</div>
+            <h3>Penetration Testing</h3>
+            <p>Security assessment, vulnerability validation and technical reporting.</p>
+        </div>
+    </div>
+
+    <div class="tools">
+        <h3>Tools & Technologies</h3>
+        <div class="tool-list">
+            <span>Burp Suite</span>
+            <span>Nmap</span>
+            <span>Wireshark</span>
+            <span>Metasploit</span>
+            <span>Kali Linux</span>
+            <span>OWASP ZAP</span>
+            <span>Python</span>
+            <span>Linux</span>
+            <span>Git & GitHub</span>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <div class="section-heading">
+        <p class="tag">MY PRACTICAL WORK</p>
+        <h2>Featured <span>Projects</span></h2>
+    </div>
+
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-number">01</div>
+            <h3>Personal Penetration Testing Lab</h3>
+            <p>
+                Building a practical security lab using VirtualBox,
+                Kali Linux and Ubuntu to practice penetration testing
+                and network security.
+            </p>
+            <div class="project-tags">
+                <span>VirtualBox</span>
+                <span>Kali Linux</span>
+                <span>Networking</span>
+            </div>
+            <a href="https://github.com/pr0xyweb" target="_blank">View Project ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">02</div>
+            <h3>Web Application Security Testing</h3>
+            <p>
+                Practical assessment focusing on authentication,
+                authorization, access control and web vulnerabilities
+                in authorized environments.
+            </p>
+            <div class="project-tags">
+                <span>Burp Suite</span>
+                <span>OWASP</span>
+                <span>VAPT</span>
+            </div>
+            <a href="https://github.com/pr0xyweb" target="_blank">View Project ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">03</div>
+            <h3>Network Security Research</h3>
+            <p>
+                Exploring DNS, SNMP, Redis exposure, network
+                enumeration and packet analysis in authorized labs.
+            </p>
+            <div class="project-tags">
+                <span>Nmap</span>
+                <span>Wireshark</span>
+                <span>DNS</span>
+            </div>
+            <a href="https://github.com/pr0xyweb" target="_blank">View Project ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">04</div>
+            <h3>Vulnerability Assessment Reports</h3>
+            <p>
+                Documenting security findings with reproduction
+                steps, evidence, impact analysis and remediation
+                recommendations.
+            </p>
+            <div class="project-tags">
+                <span>Vulnerability Research</span>
+                <span>Reporting</span>
+            </div>
+            <a href="https://github.com/pr0xyweb" target="_blank">View Project ↗</a>
+        </div>
+    </div>
+</section>
+
+<!-- LEARNING -->
+<section class="section learning-section">
+    <div class="section-heading">
+        <p class="tag">CONTINUOUS LEARNING</p>
+        <h2>Learning & <span>Development</span></h2>
+    </div>
+
     <div class="learning-grid">
-      <article><span class="category">EDUCATION</span><h3>M.Sc. Computer Science &amp; Technology</h3><p class="muted">Postgraduate qualification in computer science and technology.</p></article>
-      <article><span class="category">CTF PRACTICE</span><h3>TryHackMe &amp; Hack The Box</h3><p class="muted">Hands-on challenge practice involving enumeration, web security, vulnerability analysis and problem-solving.</p></article>
-      <article><span class="category">PROFESSIONAL DEVELOPMENT</span><h3>Offensive security focus</h3><p class="muted">Developing practical depth in penetration testing, with particular interest in authentication and authorization vulnerabilities.</p></article>
+        <div class="learning-card">
+            <h3>Bug Bounty</h3>
+            <p>Participating in bug bounty programs and independent vulnerability research.</p>
+        </div>
+        <div class="learning-card">
+            <h3>TryHackMe</h3>
+            <p>Practical cybersecurity learning and hands-on security challenges.</p>
+        </div>
+        <div class="learning-card">
+            <h3>Hack The Box</h3>
+            <p>Practicing enumeration, exploitation concepts and technical problem-solving.</p>
+        </div>
     </div>
-  </section>
+</section>
 
-  <section class="contact" id="contact"><div class="wrap contact-inner"><p class="eyebrow">06 / CONTACT</p><h2>Let's make security <span class="gradient">stronger.</span></h2><p>I'm interested in offensive security opportunities, collaborative research and meaningful cybersecurity projects.</p><div class="actions"><a class="btn primary" href="https://github.com/pr0xyweb" target="_blank" rel="noopener">Connect on GitHub ↗</a><a class="btn outline" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn profile ↗</a></div><small>Update the LinkedIn link to your personal profile before publishing.</small></div></section>
-</main>
-<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-icon">KB</span><span>K. BALAMURUGAN<span class="accent">.</span></span></a><p>© <span id="year">2026</span> K. Balamurugan · Responsible security research.</p><a href="#home">Back to top ↑</a></div></footer>
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <p class="tag">GET IN TOUCH</p>
+    <h2>Let's Connect & <span>Collaborate</span></h2>
+    <p>
+        Interested in cybersecurity opportunities, offensive security
+        projects and security research collaboration.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="https://github.com/pr0xyweb" target="_blank" class="btn primary">GitHub Profile</a>
+        <a href="https://www.linkedin.com/" target="_blank" class="btn secondary">LinkedIn</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 K. Balamurugan. All Rights Reserved.</p>
+    <p>Designed with passion for Cybersecurity.</p>
+</footer>
+
 </body>
 </html>
