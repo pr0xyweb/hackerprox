@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A responsible security research write-up template for assessing a potentially exposed Elasticsearch service.">
+<title>Security Research | Potential Elasticsearch Exposure</title>
+<style>
+:root{
+  --bg:#080d18;--panel:#101a2b;--panel2:#0c1422;--ink:#e8eef8;--muted:#9aabc2;
+  --line:#24334a;--accent:#65d6c4;--blue:#82b7ff;--warn:#f0c36b;--red:#ff8585;
+  --code:#080f1b;--max:900px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#0a1220 0%,var(--bg) 420px);color:var(--ink);
+  font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:var(--max);margin:0 auto;padding:54px 24px 80px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.topline{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:12px;
+  font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #65d6c477}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.12;letter-spacing:-.04em;margin:22px 0 16px;max-width:800px}
+.lead{font-size:19px;color:#bdcbe0;max-width:760px;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:9px 18px;color:var(--muted);font-size:13px;margin:20px 0 30px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#b9c9df;font-size:12px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:16px;padding:22px 24px;margin:24px 0}
+h2{font-size:23px;line-height:1.3;letter-spacing:-.02em;margin:46px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#dce8f8}
+p{margin:12px 0;color:#c7d2e2}
+ul,ol{padding-left:24px;color:#c7d2e2}
+li{margin:8px 0}
+strong{color:#f3f7ff}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#17243a;color:#a8d5ff;
+  padding:2px 6px;border-radius:5px;font-size:.9em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);
+  color:#c9d8eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre code{background:none;padding:0;color:inherit}
+.label{display:inline-block;color:var(--accent);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.tile{background:#0b1422;border:1px solid var(--line);border-radius:12px;padding:15px}
+.tile small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.tile b{font-size:15px}
+.placeholder{color:var(--warn);font-weight:650}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{color:#e8f1ff;background:#142138}
+td{color:#c7d2e2}
+footer{border-top:1px solid var(--line);margin-top:54px;padding-top:20px;color:var(--muted);font-size:13px}
+@media(max-width:620px){main{padding:34px 17px 60px}.grid{grid-template-columns:1fr}.panel{padding:18px}}
+@media print{body{background:#fff;color:#111}main{max-width:none;padding:0}.panel,.tile{background:#fff;border:1px solid #ccc}
+p,li,td{color:#222}h1,h2,h3,strong{color:#111}pre{background:#f4f4f4;color:#111;white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline"><span class="dot"></span> Security Research / Web & Infrastructure</div>
+  <h1>Investigating a Potentially Exposed Elasticsearch Service</h1>
+  <p class="lead">A responsible, evidence-led assessment of Elasticsearch exposure, what unauthenticated access could reveal, and how the issue should be reported and remediated.</p>
+  <div class="meta">
+    <span>Researcher: <strong>K.Balamurugan</strong></span>
+    <span>Date: <strong>26-11-2026</strong></span>
+    <span class="tag">Elasticsearch</span><span class="tag">Information Disclosure</span><span class="tag">Responsible Disclosure</span>
+  </div>
+
+  <section>
+    <h2>01. Introduction</h2>
+    <p>During an authorized security assessment, I investigated a service that appeared to be Elasticsearch.
+    The objective was to determine whether the service was reachable without authentication and, if so,
+    whether its responses disclosed information beyond what should be publicly accessible.</p>
+    <p>This write-up focuses on the verification process and the security impact of exposed service metadata.
+    The assessment should stop at the minimum non-destructive proof required by the program. No customer
+    records or document contents should be accessed or copied to demonstrate an index-metadata exposure.</p>
+  </section>
+
+  <section>
+    <h2>02. Finding Overview</h2>
+    <div class="panel">
+      <div class="grid">
+        <div class="tile"><small>Organization / Program</small><b>ICICI Bank — only if in authorized scope</b></div>
+        <div class="tile"><small>Affected asset</small><b class="placeholder">[Redacted hostname / asset ID]</b></div>
+        <div class="tile"><small>Service</small><b>Elasticsearch / TCP 9200 (verify)</b></div>
+        <div class="tile"><small>Potential weakness</small><b>Unauthenticated information disclosure</b></div>
+        <div class="tile"><small>Observed response</small><b class="placeholder">[HTTP status and endpoint]</b></div>
+        <div class="tile"><small>Severity</small><b class="placeholder">Pending impact verification</b></div>
+      </div>
+      <p><strong>Summary:</strong> The concern is that an externally reachable Elasticsearch API may respond to
+      unauthenticated requests and disclose cluster or index metadata. The final finding must state exactly
+      which endpoints were tested and what the responses proved.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>03. Discovery and Verification</h2>
+    <h3>Step 1 — Confirm the service identity</h3>
+    <p>Record the in-scope asset and the minimum response needed to identify the service. Redact the real
+    target in any public version of this post.</p>
+    <pre><code>GET https://[AUTHORIZED-HOST]:9200/</code></pre>
+    <p>Evidence to record:</p>
+    <ul>
+      <li>Timestamp and exact in-scope asset identifier.</li>
+      <li>HTTP status code and whether authentication was requested.</li>
+      <li>Only the service/version fields necessary to support the finding; redact unique node and cluster identifiers.</li>
+    </ul>
+    <pre><code>Observed response:
+[Paste a redacted response here — do not invent version or configuration fields]</code></pre>
+
+    <h3>Step 2 — Check whether index metadata is exposed</h3>
+    <p>Only if the program rules explicitly permit this read-only check, document whether an unauthenticated
+    request returns index metadata. Do not enumerate document contents.</p>
+    <pre><code>GET https://[AUTHORIZED-HOST]:9200/_cat/indices?v</code></pre>
+    <pre><code>Observed response:
+[Paste a redacted sample showing only the minimum metadata needed]
+[Remove real index names, UUIDs, tenant identifiers, and sensitive values]</code></pre>
+    <p>A successful response can support an information-disclosure finding if it demonstrates that an
+    unauthenticated user can access non-public index metadata. A reachable port or a service banner alone
+    does not establish that impact.</p>
+
+    <h3>Step 3 — Keep the test non-invasive</h3>
+    <ul>
+      <li>Do not query <code>_search</code>, retrieve documents, inspect customer records, or download snapshots.</li>
+      <li>Do not attempt writes, deletes, settings changes, scripts, or denial-of-service testing.</li>
+      <li>Do not assume authentication is disabled based only on a version banner or <code>build_flavor</code> field.</li>
+      <li>Stop once the minimum evidence is collected and report through the authorized disclosure channel.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>04. Security Impact</h2>
+    <p>If the observed response is confirmed, exposed index metadata may reveal aspects of an organization's
+    internal data architecture. Depending on the actual names and metadata disclosed, this could help an
+    attacker understand:</p>
+    <ul>
+      <li><strong>Data categories:</strong> index naming patterns may disclose the presence of particular business systems or data stores.</li>
+      <li><strong>Operational scale:</strong> document counts and storage sizes may reveal approximate dataset size.</li>
+      <li><strong>Internal architecture:</strong> cluster and index details may provide reconnaissance information.</li>
+    </ul>
+    <p><strong>Do not claim customer-data exposure or account compromise</strong> unless that impact has been
+    independently and safely established within scope. Metadata exposure by itself is not proof that document
+    contents are readable.</p>
+  </section>
+
+  <section>
+    <h2>05. Root Cause — To Be Confirmed</h2>
+    <p>A likely configuration concern would be an Elasticsearch HTTP interface reachable from an untrusted
+    network without an effective authentication and authorization control. However, the exact root cause
+    cannot be concluded from a service banner alone.</p>
+    <p>Configuration details should be confirmed by the system owner. Avoid stating that a particular security
+    feature is disabled unless the available evidence proves it.</p>
+  </section>
+
+  <section>
+    <h2>06. Severity Assessment</h2>
+    <table>
+      <thead><tr><th>Evidence actually confirmed</th><th>Possible assessment</th></tr></thead>
+      <tbody>
+        <tr><td>Port/service is reachable, but no sensitive or restricted information is disclosed.</td><td>May be informational; exposure alone is not necessarily a vulnerability.</td></tr>
+        <tr><td>Unauthenticated access reveals non-public cluster or index metadata.</td><td>Often Low; may be higher if the disclosed metadata creates a demonstrated, material risk.</td></tr>
+        <tr><td>Unauthorized access to sensitive records is independently confirmed through an explicitly permitted, minimal proof.</td><td>Potentially higher severity, based on data sensitivity, scope, and demonstrated impact.</td></tr>
+      </tbody>
+    </table>
+    <p>Final severity should follow the program's rating policy and be based on verified impact—not assumptions
+    about what an attacker might be able to do.</p>
+  </section>
+
+  <section>
+    <h2>07. Recommended Remediation</h2>
+    <ol>
+      <li><strong>Restrict network access:</strong> Do not expose Elasticsearch directly to the public internet. Allow access only from trusted application hosts and management networks.</li>
+      <li><strong>Enable security controls:</strong> Configure authentication, role-based access control, and least-privilege permissions appropriate to the deployed Elasticsearch version and license.</li>
+      <li><strong>Use encrypted connections:</strong> Protect client-to-service traffic with TLS and manage certificates securely.</li>
+      <li><strong>Review exposure paths:</strong> Check firewall rules, cloud security groups, container port mappings, reverse proxies, and VM port forwarding.</li>
+      <li><strong>Patch and maintain:</strong> Upgrade to a currently supported Elasticsearch release using Elastic's official upgrade guidance.</li>
+      <li><strong>Review logs:</strong> Check access logs for unexpected requests and follow the organization's incident-response process if unauthorized access is suspected.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>08. Evidence Checklist for the Final Report</h2>
+    <ul>
+      <li>[ ] Asset is explicitly in scope and testing was authorized.</li>
+      <li>[ ] Exact endpoint, timestamp, and HTTP status are recorded.</li>
+      <li>[ ] Authentication state is demonstrated by the request/response, not inferred.</li>
+      <li>[ ] The specific metadata disclosed is described with sensitive values redacted.</li>
+      <li>[ ] No customer records or document contents were accessed.</li>
+      <li>[ ] Severity matches the demonstrated impact and program policy.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>09. What I Learned</h2>
+    <p>This assessment is a reminder that service exposure and information disclosure need to be evaluated
+    separately. A port being open is only a starting observation. A strong vulnerability report connects
+    a reproducible, authorized request to a clearly explained security impact, while avoiding unnecessary
+    access to sensitive information.</p>
+  </section>
+
+  <section>
+    <h2>10. Final Notes</h2>
+    <p>This article should be published only after replacing the placeholders with verified, non-sensitive
+    evidence. If the finding was reported to a private bug bounty program, follow its disclosure and
+    publication rules before naming the organization or describing the affected asset.</p>
+  </section>
+
+  <footer>
+    <p>Security research and educational documentation. Test only systems you own or are explicitly authorized
+    to assess. Follow the program scope, safe-harbor rules, and responsible disclosure requirements.</p>
+    <p>Researcher: K.Balamurugan</p>
+  </footer>
+</main>
+</body>
+</html>
